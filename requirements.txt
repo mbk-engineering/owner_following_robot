@@ -1,0 +1,42 @@
+ # ──────────────────────────────────────────────────────────────────────────────
+# Robot Suiveur de Propriétaire — Dépendances Python
+# ──────────────────────────────────────────────────────────────────────────────
+#
+# Installation :
+#   python -m venv venv
+#   .\venv\Scripts\Activate.ps1        (Windows)
+#   source venv/bin/activate           (Linux / macOS / Raspberry Pi)
+#   pip install -r requirements.txt
+#
+# Sur Raspberry Pi, créer le venv avec :
+#   python -m venv venv --system-site-packages
+# pour accéder à picamera2 et aux bibliothèques système pré-installées.
+# ──────────────────────────────────────────────────────────────────────────────
+
+# --- Détection et traitement vidéo ---
+opencv-python>=4.10.0.84        # Acquisition, traitement et affichage vidéo
+
+# --- Détection YOLOv8n + ByteTrack intégré ---
+ultralytics>=8.3.0              # YOLOv8n avec ByteTrack natif
+
+# --- Analyse de pose ---
+mediapipe>=0.10.14              # Landmarks corporels et estimation de pose
+
+# --- Re-identification via ONNX Runtime ---
+onnxruntime>=1.18.0             # Inférence ONNX légère pour CPU (Raspberry Pi)
+
+# --- Calculs vectoriels ---
+numpy>=1.26.0                   # Opérations matricielles et vectorielles
+
+# --- Firebase Realtime Database ---
+firebase-admin>=6.5.0           # SDK Firebase Admin (service account)
+
+# --- Traitement d'image complémentaire ---
+Pillow>=10.4.0                  # Traitement d'image pour la galerie
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Dépendances pour l'export ONNX uniquement (exécuté une seule fois)
+# Commenter ces lignes sur Raspberry Pi si non nécessaires à l'exécution.
+# ──────────────────────────────────────────────────────────────────────────────
+# torch>=2.2.0                  # Requis par torchreid pour l'export ONNX
+# torchreid                     # Export du modèle OSNet AIN x0.25

@@ -1,0 +1,39 @@
+# Environnement virtuel Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Modèles téléchargés automatiquement (volumineux)
+models/*.onnx
+models/*.pt
+
+# Données du propriétaire (images sensibles)
+data/
+
+# Clés Firebase (sécurité — ne jamais commiter)
+serviceAccountKey.json
+config/firebase_config.json
+
+# Logs et artefacts temporaires
+*.log
+runs/
+.ultralytics/
+
+# Fichiers d'environnement
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
